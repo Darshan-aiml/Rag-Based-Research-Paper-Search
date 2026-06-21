@@ -1,8 +1,8 @@
-from sentence_transformers import SentenceTransformer
-
 def load_embedding_model():
     """Load the sentence transformer model for embeddings"""
     print("Loading embedding model...")
+    # Lazy import to prevent hanging on server startup
+    from sentence_transformers import SentenceTransformer
     model = SentenceTransformer("sentence-transformers/all-mpnet-base-v2")
     print("✓ Model loaded successfully")
     return model
