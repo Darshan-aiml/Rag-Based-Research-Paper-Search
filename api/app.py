@@ -9,9 +9,7 @@ import os
 import shutil
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from retrieval.query_engine import search_similar_papers
-from api.chat_service import chat_service
-from api.file_service import file_service
+# Lazy imports will be used in the endpoints to prevent startup hangs
 
 app = FastAPI(
     title="Research Paper Semantic Search API",
@@ -83,6 +81,7 @@ def health_check():
 def search(query: SearchQuery):
     """Search for papers similar to the query"""
     try:
+        from retrieval.query_engine import search_similar_papers
         results = search_similar_papers(query.query, query.top_k)
         
         if not results:
@@ -104,6 +103,7 @@ def search(query: SearchQuery):
 def chat(request: ChatRequest):
     """Chat with AI assistant using RAG"""
     try:
+        from api.chat_service import chat_service
         result = chat_service.chat_with_context(
             user_message=request.message,
             use_rag=request.use_rag,
@@ -120,6 +120,7 @@ def chat(request: ChatRequest):
 def clear_chat():
     """Clear chat history"""
     try:
+        from api.chat_service import chat_service
         chat_service.clear_history()
         return {"message": "Chat history cleared"}
     except Exception as e:
@@ -129,6 +130,7 @@ def clear_chat():
 def get_chat_history():
     """Get chat history"""
     try:
+        from api.chat_service import chat_service
         return {"history": chat_service.get_history()}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -137,6 +139,7 @@ def get_chat_history():
 def get_files():
     """Get list of available PDF files"""
     try:
+        from api.file_service import file_service
         files = file_service.get_available_files()
         return {"files": files}
     except Exception as e:
@@ -151,6 +154,7 @@ async def upload_file(file: UploadFile = File(...)):
             raise HTTPException(status_code=400, detail="Only PDF files are allowed")
         
         # Save file
+        from api.file_service import file_service
         result = await file_service.save_uploaded_file(file)
         
         return result
@@ -162,6 +166,7 @@ async def upload_file(file: UploadFile = File(...)):
 def process_file(filename: str):
     """Process uploaded file and add to database"""
     try:
+        from api.file_service import file_service
         result = file_service.process_file(filename)
         return result
     except Exception as e:
