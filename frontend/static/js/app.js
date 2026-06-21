@@ -142,6 +142,32 @@ const UI = {
         state.isLoading = false;
     },
     
+    showChatTyping() {
+        const typingDiv = document.createElement('div');
+        typingDiv.className = 'message assistant typing-msg';
+        typingDiv.innerHTML = `
+            <div class="message-avatar"><span class="material-symbols-outlined">smart_toy</span></div>
+            <div class="message-content">
+                <div class="message-bubble typing-indicator">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+        `;
+        elements.chatMessages.appendChild(typingDiv);
+        elements.chatMessages.scrollTop = elements.chatMessages.scrollHeight;
+        state.isLoading = true;
+    },
+    
+    hideChatTyping() {
+        const typingMsg = elements.chatMessages.querySelector('.typing-msg');
+        if (typingMsg) {
+            typingMsg.remove();
+        }
+        state.isLoading = false;
+    },
+    
     showError(message) {
         alert(`Error: ${message}`);
     },
@@ -172,7 +198,7 @@ const UI = {
         if (!results || results.length === 0) {
             elements.searchResults.innerHTML = `
                 <div class="empty-state">
-                    <i class="fas fa-search"></i>
+                    <span class="material-symbols-outlined">search</span>
                     <h3>No results found</h3>
                     <p>Try a different search query</p>
                 </div>
@@ -189,12 +215,12 @@ const UI = {
                     <div class="result-header">
                         <span class="result-number">Result ${index + 1}</span>
                         <span class="similarity-badge">
-                            <i class="fas fa-check-circle"></i>
+                            <span class="material-symbols-outlined">check_circle</span>
                             ${similarity}% Match
                         </span>
                     </div>
                     <div class="result-source">
-                        <i class="fas fa-file-pdf"></i>
+                        <span class="material-symbols-outlined">picture_as_pdf</span>
                         ${fileName}
                     </div>
                     <div class="result-content">
@@ -212,8 +238,8 @@ const UI = {
         messageDiv.className = `message ${role}`;
         
         const avatar = role === 'user' 
-            ? '<i class="fas fa-user"></i>' 
-            : '<i class="fas fa-robot"></i>';
+            ? '<span class="material-symbols-outlined">person</span>' 
+            : '<span class="material-symbols-outlined">smart_toy</span>';
         
         let metaHtml = '';
         if (metadata.contextUsed) {
@@ -223,7 +249,7 @@ const UI = {
                     <div class="source-tags">
                         ${metadata.sources.map(source => 
                             `<span class="source-tag">
-                                <i class="fas fa-file-pdf"></i>
+                                <span class="material-symbols-outlined">picture_as_pdf</span>
                                 ${source}
                             </span>`
                         ).join('')}
@@ -234,7 +260,7 @@ const UI = {
             metaHtml = `
                 <div class="message-meta">
                     <span class="context-badge">
-                        <i class="fas fa-book"></i>
+                        <span class="material-symbols-outlined">menu_book</span>
                         Context from papers
                     </span>
                     <span>${metadata.model || ''}</span>
@@ -272,7 +298,7 @@ const UI = {
     clearChatMessages() {
         elements.chatMessages.innerHTML = `
             <div class="welcome-message">
-                <i class="fas fa-robot"></i>
+                <span class="material-symbols-outlined">smart_toy</span>
                 <h3>Welcome to AI Research Assistant</h3>
                 <p>I can help you understand research papers and answer questions about AI, machine learning, and deep learning.</p>
                 <div class="example-questions">
@@ -321,7 +347,7 @@ const UI = {
         if (!state.availableFiles || state.availableFiles.length === 0) {
             elements.filesList.innerHTML = `
                 <div class="empty-state">
-                    <i class="fas fa-file-pdf"></i>
+                    <span class="material-symbols-outlined">picture_as_pdf</span>
                     <h3>No papers found</h3>
                     <p>Upload a PDF to get started</p>
                 </div>
@@ -336,11 +362,11 @@ const UI = {
             return `
                 <div class="file-item">
                     <div class="file-info">
-                        <i class="fas fa-file-pdf file-icon"></i>
+                        <span class="material-symbols-outlined file-icon">picture_as_pdf</span>
                         <div class="file-details">
                             <div class="file-name">${file.name}</div>
                             <div class="file-meta">
-                                <span><i class="fas fa-weight-hanging"></i> ${sizeKB} KB</span>
+                                <span><span class="material-symbols-outlined">scale</span> ${sizeKB} KB</span>
                                 <span class="file-badge ${badgeClass}">
                                     ${file.type === 'uploaded' ? 'Uploaded' : 'Existing'}
                                 </span>
@@ -349,12 +375,12 @@ const UI = {
                     </div>
                     <div class="file-actions">
                         <button class="btn btn-primary select-file-btn" data-filename="${file.name}">
-                            <i class="fas fa-check"></i>
+                            <span class="material-symbols-outlined">check</span>
                             Select
                         </button>
                         ${file.type === 'uploaded' ? `
                             <button class="btn btn-secondary process-file-btn" data-filename="${file.name}">
-                                <i class="fas fa-cog"></i>
+                                <span class="material-symbols-outlined">settings</span>
                                 Process
                             </button>
                         ` : ''}
@@ -429,7 +455,7 @@ const UI = {
         const notification = document.createElement('div');
         notification.className = `notification notification-${type}`;
         notification.innerHTML = `
-            <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+            <span class="material-symbols-outlined">${type === 'success' ? 'check_circle' : type === 'error' ? 'error' : 'info'}</span>
             <span>${message}</span>
         `;
         
@@ -488,9 +514,10 @@ const handlers = {
         elements.chatInput.style.height = 'auto';
         
         try {
-            UI.showLoading();
+            UI.showChatTyping();
             const response = await API.chat(message, useRag, 3, selectedFile);
             
+            UI.hideChatTyping();
             UI.addChatMessage('assistant', response.response, {
                 contextUsed: response.context_used,
                 model: response.model,
@@ -502,10 +529,11 @@ const handlers = {
                 { role: 'assistant', content: response.response }
             );
         } catch (error) {
+            UI.hideChatTyping();
             UI.showError(error.message);
             UI.addChatMessage('assistant', 'Sorry, I encountered an error. Please try again.');
         } finally {
-            UI.hideLoading();
+            state.isLoading = false;
         }
     },
     
@@ -622,9 +650,13 @@ function initEventListeners() {
     });
     
     // File upload
-    elements.browseBtn.addEventListener('click', () => elements.fileInput.click());
+    elements.browseBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        elements.fileInput.click();
+    });
     elements.fileInput.addEventListener('change', (e) => {
         handlers.handleFileUpload(e.target.files);
+        e.target.value = '';
     });
     
     // Drag and drop
@@ -644,7 +676,11 @@ function initEventListeners() {
         handlers.handleFileUpload(e.dataTransfer.files);
     });
     
-    elements.uploadBox.addEventListener('click', () => elements.fileInput.click());
+    elements.uploadBox.addEventListener('click', (e) => {
+        if (e.target !== elements.fileInput && e.target !== elements.browseBtn) {
+            elements.fileInput.click();
+        }
+    });
     
     // Example questions
     elements.exampleBtns.forEach(btn => {

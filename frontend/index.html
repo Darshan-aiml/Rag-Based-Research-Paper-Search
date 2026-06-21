@@ -4,25 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Research Paper AI Assistant</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/css/styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
 </head>
 <body>
+    <!-- Background Gradient Animation -->
+    <div class="bg-animated"></div>
+
     <!-- Header -->
     <header class="header">
         <div class="container">
             <div class="header-content">
                 <div class="logo">
-                    <i class="fas fa-brain"></i>
+                    <span class="material-symbols-outlined">psychology</span>
                     <span>Research AI</span>
                 </div>
                 <nav class="nav">
                     <button class="nav-btn active" data-tab="search">
-                        <i class="fas fa-search"></i>
+                        <span class="material-symbols-outlined">search</span>
                         <span>Semantic Search</span>
                     </button>
                     <button class="nav-btn" data-tab="chat">
-                        <i class="fas fa-comments"></i>
+                        <span class="material-symbols-outlined">chat</span>
                         <span>AI Assistant</span>
                     </button>
                 </nav>
@@ -58,7 +65,7 @@
                                 </select>
                             </label>
                             <button id="search-btn" class="btn btn-primary">
-                                <i class="fas fa-search"></i>
+                                <span class="material-symbols-outlined">search</span>
                                 Search
                             </button>
                         </div>
@@ -78,11 +85,11 @@
                         </div>
                         <div class="header-actions">
                             <button id="manage-files-btn" class="btn btn-secondary">
-                                <i class="fas fa-file-pdf"></i>
+                                <span class="material-symbols-outlined">picture_as_pdf</span>
                                 Manage Files
                             </button>
                             <button id="clear-chat-btn" class="btn btn-secondary">
-                                <i class="fas fa-trash"></i>
+                                <span class="material-symbols-outlined">delete</span>
                                 Clear Chat
                             </button>
                         </div>
@@ -91,7 +98,7 @@
                     <div class="chat-container">
                         <div id="chat-messages" class="chat-messages">
                             <div class="welcome-message">
-                                <i class="fas fa-robot"></i>
+                                <span class="material-symbols-outlined">smart_toy</span>
                                 <h3>Welcome to AI Research Assistant</h3>
                                 <p>I can help you understand research papers and answer questions about AI, machine learning, and deep learning.</p>
                                 <div class="example-questions">
@@ -111,7 +118,7 @@
                                 </label>
                                 <div class="file-selector">
                                     <label for="file-select">
-                                        <i class="fas fa-file"></i>
+                                        <span class="material-symbols-outlined">insert_drive_file</span>
                                         Focus on:
                                     </label>
                                     <select id="file-select" class="select-input">
@@ -126,7 +133,7 @@
                                     rows="1"
                                 ></textarea>
                                 <button id="send-btn" class="btn btn-primary">
-                                    <i class="fas fa-paper-plane"></i>
+                                    <span class="material-symbols-outlined">send</span>
                                 </button>
                             </div>
                         </div>
@@ -146,20 +153,20 @@
     <div id="file-modal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2><i class="fas fa-file-pdf"></i> Manage Research Papers</h2>
+                <h2><span class="material-symbols-outlined">picture_as_pdf</span> Manage Research Papers</h2>
                 <button class="modal-close" id="close-modal">
-                    <i class="fas fa-times"></i>
+                    <span class="material-symbols-outlined">close</span>
                 </button>
             </div>
             <div class="modal-body">
                 <div class="upload-section">
                     <h3>Upload New Paper</h3>
                     <div class="upload-box" id="upload-box">
-                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span class="material-symbols-outlined">cloud_upload</span>
                         <p>Drag & drop PDF file here or click to browse</p>
                         <input type="file" id="file-input" accept=".pdf" hidden>
                         <button class="btn btn-primary" id="browse-btn">
-                            <i class="fas fa-folder-open"></i>
+                            <span class="material-symbols-outlined">folder_open</span>
                             Browse Files
                         </button>
                     </div>

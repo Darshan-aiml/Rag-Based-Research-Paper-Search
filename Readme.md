@@ -64,7 +64,8 @@ The system processes research papers, converts their textual content into vector
 
 ## ✨ Key Features
 
-- ✅ **Professional Web UI** - Modern corporate-style interface
+- ✅ **Premium Web UI** - Modern, rich aesthetic featuring glassmorphism, vibrant gradients, and smooth micro-animations.
+- ✅ **Optimized UX** - Sleek inline chat typing indicators and seamless auto-scrolling for a natural conversational flow.
 - ✅ **Semantic Search** - Search by meaning, not keywords
 - ✅ **AI Chat Assistant** - RAG-powered chat with Groq AI
 - ✅ PDF document ingestion pipeline
@@ -81,7 +82,10 @@ The system processes research papers, converts their textual content into vector
 
 ## 🎨 Web Interface
 
-The application includes a professional corporate-style web UI with:
+The application includes a premium, highly-polished web UI featuring:
+- **Glassmorphism Design:** Dark frosted glass elements with depth and animated gradient backgrounds.
+- **Modern Typography:** Clean readability using Inter and Outfit Google Fonts.
+- **Fluid UX:** Bouncy hover states, slide-in message animations, and custom scrollbars.
 
 ### Semantic Search Tab
 - Search papers by meaning, not keywords
@@ -92,7 +96,7 @@ The application includes a professional corporate-style web UI with:
 ### AI Assistant Chat Tab
 - Interactive chat with Groq AI models
 - RAG-powered responses using paper context
-- Conversation history
+- Conversation history with sleek, inline typing indicators
 - Toggle context usage on/off
 - Example questions to get started
 
