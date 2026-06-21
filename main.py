@@ -10,13 +10,13 @@ def check_requirements():
     """Check if all requirements are met"""
     print("Checking requirements...")
     
-    # Check .env file
-    if not os.path.exists('.env'):
-        print("ERROR: .env file not found!")
-        print("   Please copy .env.example to .env and configure it")
+    # Load .env if it exists
+    if os.path.exists('.env'):
+        load_dotenv()
+    elif not os.getenv('GROQ_API_KEY'):
+        print("ERROR: .env file not found and GROQ_API_KEY not in environment!")
+        print("   Please configure environment variables")
         return False
-    
-    load_dotenv()
     
     # Check Groq API key
     groq_key = os.getenv('GROQ_API_KEY')
